@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>SWADAQTA POS — Swahili Hotel &amp; Restaurant</title>
+<meta name="description" content="SWADAQTA Point of Sale — tables, orders, payments and more, priced in KSh." />
+
+<!-- Fonts: Fraunces (display, warm & characterful) + Inter (body) + JetBrains Mono (receipts/data) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+<!-- Tailwind (CDN build — fine for GitHub Pages / static hosting) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          terracotta: { DEFAULT: "#C1622D", dark: "#9E4A1E" },
+          sand: "#EFE3C8",
+          cream: "#FBF6EC",
+          deepgreen: "#1F4D3A",
+          gold: "#C9A227",
+          ink: "#3B2A1E",
+          charcoal: "#2B2117",
+        },
+        fontFamily: {
+          display: ["Fraunces", "serif"],
+          sans: ["Inter", "sans-serif"],
+          mono: ["JetBrains Mono", "monospace"],
+        },
+      },
+    },
+  };
+</script>
+
+<!-- Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="min-h-screen bg-sand text-ink font-sans antialiased">
+
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-cream rounded-2xl shadow-2xl overflow-hidden border border-black/5">
+      <div class="kanga-strip"></div>
+      <div class="p-8">
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="w-16 h-16 rounded-full bg-deepgreen text-gold flex items-center justify-center font-display text-2xl border-4 border-gold mb-3">S</div>
+          <h1 class="font-display text-3xl font-semibold text-charcoal">SWADAQTA</h1>
+          <p class="text-sm text-ink/60 mt-1">Swahili Hotel &amp; Restaurant — Point of Sale</p>
+        </div>
+
+        <!-- Role selector -->
+        <div class="grid grid-cols-3 gap-2 mb-5" id="role-select">
+          <button type="button" data-role="manager" class="role-btn border-2 border-terracotta/30 rounded-lg py-2 text-sm font-medium hover:border-terracotta transition">
+            <i data-lucide="briefcase" class="w-4 h-4 mx-auto mb-1"></i>Manager
+          </button>
+          <button type="button" data-role="cashier" class="role-btn border-2 border-terracotta/30 rounded-lg py-2 text-sm font-medium hover:border-terracotta transition">
+            <i data-lucide="banknote" class="w-4 h-4 mx-auto mb-1"></i>Cashier
+          </button>
+          <button type="button" data-role="waiter" class="role-btn border-2 border-terracotta/30 rounded-lg py-2 text-sm font-medium hover:border-terracotta transition">
+            <i data-lucide="concierge-bell" class="w-4 h-4 mx-auto mb-1"></i>Waiter
+          </button>
+        </div>
+
+        <form id="login-form" class="space-y-3">
+          <div>
+            <label class="text-xs font-medium text-ink/60">Username</label>
+            <input id="login-username" type="text" autocomplete="username" required
+              class="w-full mt-1 px-3 py-2 rounded-lg border border-ink/15 bg-white/70 focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <div>
+            <label class="text-xs font-medium text-ink/60">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" required
+              class="w-full mt-1 px-3 py-2 rounded-lg border border-ink/15 bg-white/70 focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <p id="login-error" class="text-sm text-red-700 hidden"></p>
+          <button type="submit" class="w-full bg-terracotta hover:bg-terracotta-dark text-white font-semibold py-2.5 rounded-lg transition shadow-md">
+            Sign In
+          </button>
+        </form>
+
+        <p class="text-[11px] text-ink/40 text-center mt-5 leading-relaxed">
+          Demo accounts — manager / cashier / waiter · password: <span class="font-mono-data">swadaqta123</span>
+        </p>
+        <p class="text-[11px] text-center mt-2">
+          <button type="button" id="reset-demo-data" class="text-terracotta hover:underline">Trouble logging in? Reset demo data</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN APP ===================== -->
+  <div id="app" class="hidden min-h-screen">
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-ink/10">
+      <div class="flex items-center justify-between px-4 py-3">
+        <div class="flex items-center gap-3">
+          <button id="sidebar-toggle" class="lg:hidden p-2 rounded-lg hover:bg-ink/5">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="w-9 h-9 rounded-full bg-deepgreen text-gold flex items-center justify-center font-display text-sm border-2 border-gold">S</div>
+          <div>
+            <h1 class="font-display text-lg font-semibold leading-none">SWADAQTA</h1>
+            <p class="text-[11px] text-ink/50 leading-none mt-1">Point of Sale</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="dark-toggle-quick" class="p-2 rounded-lg hover:bg-ink/5" title="Toggle dark mode">
+            <i data-lucide="moon" class="w-5 h-5"></i>
+          </button>
+          <div class="hidden sm:flex flex-col items-end leading-tight">
+            <span id="topbar-username" class="text-sm font-semibold"></span>
+            <span id="topbar-role" class="text-[11px] text-ink/50"></span>
+          </div>
+          <button id="logout-btn" class="flex items-center gap-1.5 bg-terracotta/10 text-terracotta hover:bg-terracotta hover:text-white transition px-3 py-1.5 rounded-lg text-sm font-medium">
+            <i data-lucide="log-out" class="w-4 h-4"></i><span class="hidden sm:inline">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="fixed lg:sticky top-[57px] left-0 h-[calc(100vh-57px)] w-64 bg-cream border-r border-ink/10 -translate-x-full lg:translate-x-0 transition-transform z-20 overflow-y-auto">
+        <nav id="sidebar-nav" class="p-3 space-y-1"></nav>
+        <div class="p-3 mt-2 border-t border-ink/10">
+          <div class="bg-deepgreen/5 rounded-xl p-3 text-[11px] text-ink/60 leading-relaxed">
+            <p class="font-semibold text-ink/80 mb-1 font-display">Karibu!</p>
+            Serving the coast — one plate of pilau at a time.
+          </div>
+        </div>
+      </aside>
+
+      <!-- Overlay for mobile sidebar -->
+      <div id="sidebar-overlay" class="hidden fixed inset-0 bg-black/30 z-10 lg:hidden"></div>
+
+      <!-- Main content -->
+      <main id="view" class="flex-1 min-w-0 p-4 md:p-6 pb-24"></main>
+    </div>
+  </div>
+
+  <!-- Modal + Toast roots -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed top-4 right-4 z-[60] space-y-2 w-[calc(100%-2rem)] max-w-sm"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

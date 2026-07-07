@@ -1,0 +1,91 @@
+/* ============================================================
+   SWADAQTA POS — styles.css
+   Theme tokens + the small pieces Tailwind utility classes can't
+   express cleanly: the kanga-pattern strip, print rules, dark
+   mode surface colors, and a few keyframe animations.
+   ============================================================ */
+
+:root {
+  --sand: #efe3c8;
+  --cream: #fbf6ec;
+  --terracotta: #c1622d;
+  --terracotta-dark: #9e4a1e;
+  --deep-green: #1f4d3a;
+  --gold: #c9a227;
+  --ink: #3b2a1e;
+  --charcoal: #2b2117;
+}
+
+html.dark {
+  --sand: #201810;
+  --cream: #2c2115;
+  --ink: #f3e9d6;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--sand);
+  color: var(--ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-display {
+  font-family: "Fraunces", serif;
+}
+
+.font-mono-data {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* ---- Signature element: repeating kanga-inspired border strip ----
+   Used on the login screen and receipt header — a stylised nod to
+   the geometric borders found on East African kanga cloth. */
+.kanga-strip {
+  height: 10px;
+  background-image:
+    linear-gradient(135deg, var(--gold) 25%, transparent 25%),
+    linear-gradient(225deg, var(--gold) 25%, transparent 25%),
+    linear-gradient(45deg, var(--gold) 25%, transparent 25%),
+    linear-gradient(315deg, var(--gold) 25%, var(--terracotta) 25%);
+  background-position: 10px 0, 10px 0, 0 0, 0 0;
+  background-size: 20px 20px;
+  background-repeat: repeat-x;
+}
+
+/* ---- Scrollbars ---- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--terracotta); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- Sidebar active state underline-badge ---- */
+.nav-link.active {
+  background: var(--terracotta);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+}
+
+/* ---- Table status dots ---- */
+.status-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+
+/* ---- Animations ---- */
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes modal-in { from { opacity: 0; transform: scale(.96) translateY(8px);} to { opacity: 1; transform: scale(1) translateY(0);} }
+.animate-slide-in { animation: slide-in .25s ease-out; }
+.animate-fade-out { animation: fade-out .3s ease-in forwards; }
+.animate-modal-in { animation: modal-in .18s ease-out; }
+
+/* ---- Receipt print ---- */
+@media print {
+  body * { visibility: hidden; }
+  #receipt-print, #receipt-print * { visibility: visible; }
+  #receipt-print {
+    position: absolute; left: 0; top: 0; width: 300px;
+    color: #000; background: #fff;
+  }
+  .no-print { display: none !important; }
+}
+
+/* Card hover lift */
+.lift { transition: transform .15s ease, box-shadow .15s ease; }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(43,33,23,0.35); }
