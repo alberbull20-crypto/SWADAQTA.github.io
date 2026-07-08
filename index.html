@@ -6,11 +6,11 @@
 <title>SWADAQTA POS — Swahili Hotel &amp; Restaurant</title>
 <meta name="description" content="SWADAQTA Point of Sale — tables, orders, payments and more, priced in KSh." />
 
-<!-- Fonts: Fraunces (display, warm & characterful) + Inter (body) + JetBrains Mono (receipts/data) -->
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
-<!-- Tailwind (CDN build — fine for GitHub Pages / static hosting) -->
+
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -36,7 +36,7 @@
   };
 </script>
 
-<!-- Icons -->
+
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
 <link rel="stylesheet" href="css/styles.css" />
@@ -44,7 +44,7 @@
 
 <body class="min-h-screen bg-sand text-ink font-sans antialiased">
 
-  <!-- ===================== LOGIN SCREEN ===================== -->
+  
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-cream rounded-2xl shadow-2xl overflow-hidden border border-black/5">
       <div class="kanga-strip"></div>
@@ -55,7 +55,7 @@
           <p class="text-sm text-ink/60 mt-1">Swahili Hotel &amp; Restaurant — Point of Sale</p>
         </div>
 
-        <!-- Role selector -->
+        
         <div class="grid grid-cols-3 gap-2 mb-5" id="role-select">
           <button type="button" data-role="manager" class="role-btn border-2 border-terracotta/30 rounded-lg py-2 text-sm font-medium hover:border-terracotta transition">
             <i data-lucide="briefcase" class="w-4 h-4 mx-auto mb-1"></i>Manager
@@ -95,7 +95,7 @@
     </div>
   </div>
 
-  <!-- ===================== MAIN APP ===================== -->
+  
   <div id="app" class="hidden min-h-screen">
     <!-- Topbar -->
     <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-ink/10">
@@ -138,19 +138,19 @@
         </div>
       </aside>
 
-      <!-- Overlay for mobile sidebar -->
+      
       <div id="sidebar-overlay" class="hidden fixed inset-0 bg-black/30 z-10 lg:hidden"></div>
 
-      <!-- Main content -->
+      
       <main id="view" class="flex-1 min-w-0 p-4 md:p-6 pb-24"></main>
     </div>
   </div>
 
-  <!-- Modal + Toast roots -->
+  
   <div id="modal-root"></div>
   <div id="toast-root" class="fixed top-4 right-4 z-[60] space-y-2 w-[calc(100%-2rem)] max-w-sm"></div>
 
-  <!-- Scripts -->
+  
   <script src="js/data.js"></script>
   <script src="js/db.js"></script>
   <script src="js/auth.js"></script>
